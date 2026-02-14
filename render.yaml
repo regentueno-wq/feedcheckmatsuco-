@@ -1,0 +1,13 @@
+# Render.com デプロイ設定
+services:
+  - type: web
+    name: kesa-no-techou
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-web.txt && python build_cache.py
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.6"
+      - key: TZ
+        value: Asia/Tokyo
