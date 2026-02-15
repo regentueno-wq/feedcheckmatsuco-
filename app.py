@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-けさの手帖 — Matsuco Daily Feed (Web公開版)
+FeedcheckMatsuco —  (Web公開版)
 Flask + バックグラウンドキャッシュで高速配信。
 
 仕組み:
@@ -24,7 +24,7 @@ import fetch_feed
 
 # ---------- 設定 ----------
 JST = timezone(timedelta(hours=9))
-CACHE_INTERVAL = 30 * 60  # 30分ごとに自動更新
+CACHE_INTERVAL = 6 * 60 * 60  # 6時間ごとに自動更新
 PORT = int(os.environ.get("PORT", 8000))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.path.join(BASE_DIR, "cache.html")
@@ -171,11 +171,11 @@ def build_html_from_items(all_items):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>けさの手帖 — {date_str}</title>
-<meta property="og:title" content="けさの手帖 — Matsuco Daily Feed">
+<title>FeedcheckMatsuco — {date_str}</title>
+<meta property="og:title" content="FeedcheckMatsuco ">
 <meta property="og:description" content="落合陽一、Karpathy、Hard Fork、Dario Amodei ほか、厳選された情報源からの最新コンテンツを日本語で。">
 <meta name="description" content="Matsucoの毎朝のニュースフィード。テクノロジー、AI、文化の最新情報を厳選してお届け。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐌</text></svg>">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
 
@@ -288,7 +288,7 @@ body {{
     <div class="header">
         <div class="greeting">{greeting}</div>
         <div class="date">{date_str}（{day_str}）　{time_str} 取得</div>
-        <div class="loading-note">約30分ごとに自動更新されます（最終更新: {updated_str}）</div>
+        <div class="loading-note">6時間ごとに自動更新されます（最終更新: {updated_str}）</div>
     </div>
 
     <div class="season-card">
@@ -314,7 +314,7 @@ body {{
 
     <div class="footer">
         <div class="footer-dots">· · ·</div>
-        <p>けさの手帖 — 静かにあつめています</p>
+        <p>FeedcheckMatsuco — 🐌</p>
     </div>
 </div>
 
@@ -445,7 +445,7 @@ def index():
     # キャッシュがない場合のみローディング表示
     loading_html = """<!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>けさの手帖 — 準備中</title>
+<title>FeedcheckMatsuco — 準備中</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Zen+Maru+Gothic:wght@400;500&display=swap');
 body { font-family: "Zen Maru Gothic", sans-serif; background: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
@@ -458,7 +458,7 @@ body { font-family: "Zen Maru Gothic", sans-serif; background: #fff; display: fl
 <meta http-equiv="refresh" content="10">
 </head><body>
 <div class="loader">
-<h1>🌿 けさの手帖</h1>
+<h1>🐌 FeedcheckMatsuco</h1>
 <p>初回のデータを準備しています<span class="dots"></span></p>
 <p style="font-size:12px;color:#ccc">まもなく表示されます</p>
 </div></body></html>"""
@@ -498,11 +498,11 @@ if __name__ == "__main__":
     print()
     print("  ┌──────────────────────────────────────────┐")
     print("  │                                          │")
-    print("  │   けさの手帖 — Matsuco Daily Feed 🌿     │")
+    print("  │    FeedcheckMatsuco — 🐌 　　　　　　　     │")
     print("  │                                          │")
     print(f"  │   http://localhost:{PORT}                  │")
     print("  │                                          │")
-    print("  │   30分ごとに自動更新します               │")
+    print("  │   6時間ごとに自動更新します               │")
     print("  │   終了: Ctrl + C                         │")
     print("  │                                          │")
     print("  └──────────────────────────────────────────┘")
